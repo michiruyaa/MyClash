@@ -77,7 +77,7 @@ const prefixRules = [
   'RULE-SET,private,DIRECT',
   'RULE-SET,private_ip,DIRECT,no-resolve',
 
-  // 自定义：dm5 走代理，须在 geolocation-cn 之前
+  // 自定义：dm5 走代理
   'DOMAIN-SUFFIX,dm5.com,默认代理',
   'DOMAIN-SUFFIX,dm5.cn,默认代理',
 
