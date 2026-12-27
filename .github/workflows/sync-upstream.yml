@@ -1,0 +1,38 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/AIsouler/MyClash.git
+          git fetch upstream main
+          echo "--- upstream HEAD ---"
+          git log FETCH_HEAD -1 --oneline
+
+      - name: Merge and push to fork
+        run: |
+          git merge FETCH_HEAD --no-ff -m "chore: sync upstream main" || {
+            echo "::error::合并冲突，需要人工介入"
+            exit 1
+          }
+          git push origin HEAD:main
