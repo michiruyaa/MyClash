@@ -77,6 +77,10 @@ const prefixRules = [
   'RULE-SET,private,DIRECT',
   'RULE-SET,private_ip,DIRECT,no-resolve',
 
+  // 自定义：dm5 走代理，须在 geolocation-cn 之前
+  'DOMAIN-SUFFIX,dm5.com,默认代理',
+  'DOMAIN-SUFFIX,dm5.cn,默认代理',
+
   // 国内直连
   'RULE-SET,geolocation-cn,直连',
   'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
